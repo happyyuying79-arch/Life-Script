@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生剧本深层诊断测评 | Life Script Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                background: #0a0a0a;
+                color: #e5e5e5;
+            }
+            .serif {
+                font-family: 'Noto Serif SC', serif;
+            }
+        }
+        @layer components {
+            .glass-panel {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .gradient-text {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .winner-gradient {
+                background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            }
+            .loser-gradient {
+                background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            }
+            .nonwinner-gradient {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            }
+            .option-card {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .option-card:hover {
+                transform: translateX(8px);
+                background: rgba(255, 255, 255, 0.08);
+            }
+            .option-card.selected {
+                background: rgba(102, 126, 234, 0.2);
+                border-color: #667eea;
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            }
+            .progress-bar {
+                transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .fade-in {
+                animation: fadeIn 0.6s ease-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .slide-in {
+                animation: slideIn 0.5s ease-out;
+            }
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(-20px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            .pulse-ring {
+                animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            }
+            @keyframes pulseRing {
+                0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+                70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(102, 126, 234, 0); }
+                100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 container mx-auto px-4 py-8 max-w-4xl">
+
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in">
+            <div class="inline-block mb-4">
+                <div class="w-16 h-16 mx-auto rounded-full gradient-text border-2 border-purple-500/30 flex items-center justify-center text-2xl font-bold pulse-ring">
+                    剧
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold serif mb-4 gradient-text">人生剧本深层诊断</h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                基于埃里克·伯恩（Eric Berne）的交互分析理论<br>
+                <span class="text-sm opacity-70">探索你的潜意识人生脚本：赢家、输家，还是非赢家？</span>
+            </p>
+        </header>
+
+        <!-- Intro Section -->
+        <section id="intro" class="glass-panel rounded-2xl p-8 mb-8 fade-in">
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="text-center p-4 rounded-xl bg-gradient-to-br from-green-500/10 to-transparent border border-green-500/20">
+                    <div class="text-3xl mb-2">🏆</div>
+                    <h3 class="font-bold text-green-400 mb-1">赢家脚本</h3>
+                    <p class="text-sm text-gray-400">自主掌控，享受过程，从失败中学习</p>
+                </div>
+                <div class="text-center p-4 rounded-xl bg-gradient-to-br from-red-500/10 to-transparent border border-red-500/20">
+                    <div class="text-3xl mb-2">⚠️</div>
+                    <h3 class="font-bold text-red-400 mb-1">输家脚本</h3>
+                    <p class="text-sm text-gray-400">受害者心态，强迫性重复，自我惩罚</p>
+                </div>
+                <div class="text-center p-4 rounded-xl bg-gradient-to-br from-blue-500/10 to-transparent border border-blue-500/20">
+                    <div class="text-3xl mb-2">🌊</div>
+                    <h3 class="font-bold text-blue-400 mb-1">非赢家脚本</h3>
+                    <p class="text-sm text-gray-400">无思、无乐、无爱——放弃成长的可能</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <button onclick="startAssessment()" class="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-semibold text-white shadow-lg hover:shadow-purple-500/25 transition-all duration-300 transform hover:scale-105">
+                    开始测评
+                    <span class="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
+                </button>
+                <p class="mt-4 text-sm text-gray-500">预计用时 5-8 分钟 · 20道深度问题</p>
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment" class="hidden">
+            <!-- Progress Bar -->
+            <div class="glass-panel rounded-full p-1 mb-8 sticky top-4 z-50">
+                <div class="flex items-center justify-between px-4 py-2">
+                    <span class="text-sm font-medium text-purple-400" id="progress-text">问题 1/20</span>
+                    <div class="flex-1 mx-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="progress-bar h-full winner-gradient rounded-full" style="width: 5%"></div>
+                    </div>
+                    <span class="text-sm text-gray-400" id="section-indicator">脚本倾向评估</span>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div id="question-container" class="glass-panel rounded-2xl p-8 min-h-[400px] relative">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between mt-6">
+                <button id="prev-btn" onclick="previousQuestion()" class="px-6 py-3 rounded-full border border-gray-600 text-gray-400 hover:border-purple-500 hover:text-purple-400 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                    ← 上一题
+                </button>
+                <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    下一题 →
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="hidden fade-in">
+            <div class="glass-panel rounded-2xl p-8 mb-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold serif mb-2">你的诊断报告</h2>
+                    <p class="text-gray-400">基于埃里克·伯恩人生脚本理论</p>
+                </div>
+
+                <!-- Primary Result -->
+                <div id="primary-result" class="rounded-2xl p-8 mb-8 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-20" id="result-bg"></div>
+                    <div class="relative z-10">
+                        <div class="text-6xl mb-4" id="result-icon">🏆</div>
+                        <h3 class="text-2xl font-bold mb-2" id="result-title">赢家脚本</h3>
+                        <p class="text-lg opacity-90" id="result-subtitle">主导脚本</p>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-panel rounded-xl p-6">
+                        <h4 class="font-bold mb-4 flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-purple-500 mr-2"></span>
+                            脚本特征分析
+                        </h4>
+                        <div id="trait-analysis" class="space-y-3 text-sm text-gray-300">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-6">
+                        <h4 class="font-bold mb-4 flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-blue-500 mr-2"></span>
+                            非赢家亚型诊断
+                        </h4>
+                        <div id="subtype-analysis" class="space-y-3 text-sm text-gray-300">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score Visualization -->
+                <div class="glass-panel rounded-xl p-6 mb-8">
+                    <h4 class="font-bold mb-6">脚本分布图谱</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-green-400">赢家脚本</span>
+                                <span class="text-sm text-green-400" id="winner-score">0%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div id="winner-bar" class="h-full winner-gradient rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-red-400">输家脚本</span>
+                                <span class="text-sm text-red-400" id="loser-score">0%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div id="loser-bar" class="h-full loser-gradient rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-blue-400">非赢家脚本</span>
+                                <span class="text-sm text-blue-400" id="nonwinner-score">0%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div id="nonwinner-bar" class="h-full nonwinner-gradient rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="glass-panel rounded-xl p-6 mb-8">
+                    <h4 class="font-bold mb-4 text-purple-400">重构建议</h4>
+                    <div id="recommendations" class="space-y-4 text-gray-300">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="restartAssessment()" class="px-8 py-3 rounded-full border border-purple-500 text-purple-400 hover:bg-purple-500/10 transition-all">
+                        重新测评
+                    </button>
+                    <button onclick="window.print()" class="px-8 py-3 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all">
+                        保存报告
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Assessment Data Structure
+        const questions = [
+            // Part A: Winner Script (Questions 1-4)
+            {
+                id: 1,
+                section: "A. 赢家脚本指标",
+                category: "winner",
+                text: "你是否一直对自己想要做的事情很有信心，且基本都能达成目标？",
+                options: [
+                    { value: 3, text: "是的，我通常能达成目标并感到自信", label: "强烈符合" },
+                    { value: 2, text: "大部分时候可以，但偶尔会怀疑", label: "基本符合" },
+                    { value: 1, text: "很少，我经常怀疑自己能否成功", label: "偶尔符合" },
+                    { value: 0, text: "几乎从未有过这种感觉", label: "不符合" }
+                ]
+            },
+            {
+                id: 2,
+                section: "A. 赢家脚本指标",
+                category: "winner",
+                text: "在你的生活里，是否经常能达成各种目标，并且能从中获得深层的满足和快乐，而非仅仅为了达成而达成？",
+                options: [
+                    { value: 3, text: "是的，我享受过程本身", label: "强烈符合" },
+                    { value: 2, text: "有时会感到满足，但也会焦虑", label: "基本符合" },
+                    { value: 1, text: "达成目标后很快感到空虚", label: "偶尔符合" },
+                    { value: 0, text: "从未感到真正的满足", label: "不符合" }
+                ]
+            },
+            {
+                id: 3,
+                section: "A. 赢家脚本指标",
+                category: "winner",
+                text: "如果一件事失败了，你会感到难过，但随后会想"我还可以做什么不让结果太糟糕？"或"我能从中学到什么？"，并付诸行动。",
+                options: [
+                    { value: 3, text: "总是这样，我能快速调整", label: "强烈符合" },
+                    { value: 2, text: "通常会尝试调整，但需要时间", label: "基本符合" },
+                    { value: 1, text: "偶尔会这样想，但很难行动", label: "偶尔符合" },
+                    { value: 0, text: "完全无法从失败中恢复", label: "不符合" }
+                ]
+            },
+            {
+                id: 4,
+                section: "A. 赢家脚本指标",
+                category: "winner",
+                text: "遇到一件很有挑战的事，你能否在权衡利弊后，做出一个包含风险的决定，并为之负责？",
+                options: [
+                    { value: 3, text: "完全可以，我敢于冒险", label: "强烈符合" },
+                    { value: 2, text: "大部分时候可以，但会犹豫", label: "基本符合" },
+                    { value: 1, text: "很少，我倾向于选择安全", label: "偶尔符合" },
+                    { value: 0, text: "从不，我害怕任何风险", label: "不符合" }
+                ]
+            },
+            // Part B: Loser Script (Questions 5-8)
+            {
+                id: 5,
+                section: "B. 输家脚本指标",
+                category: "loser",
+                text: "如果一件事失败了，你是否会沉浸在失败中，不断反刍"要是当初成功了，我的生活会有多好"，并因此陷入无力感？",
+                options: [
+                    { value: 3, text: "总是这样，我无法停止回想", label: "强烈符合" },
+                    { value: 2, text: "经常如此，需要很长时间走出来", label: "基本符合" },
+                    { value: 1, text: "偶尔会这样，但能自我调节", label: "偶尔符合" },
+                    { value: 0, text: "从不，我能很快放下", label: "不符合" }
+                ]
+            },
+            {
+                id: 6,
+                section: "B. 输家脚本指标",
+                category: "loser",
+                text: "遇到一件很有挑战的事，你是否会先在脑海里预演所有困难，然后因为恐惧而主动选择放弃，以确保自己"安全"地待在原地？",
+                options: [
+                    { value: 3, text: "总是这样，我习惯性放弃", label: "强烈符合" },
+                    { value: 2, text: "经常因为恐惧而放弃", label: "基本符合" },
+                    { value: 1, text: "偶尔会，但有时会尝试", label: "偶尔符合" },
+                    { value: 0, text: "从不，我会面对挑战", label: "不符合" }
+                ]
+            },
+            {
+                id: 7,
+                section: "B. 输家脚本指标",
+                category: "loser",
+                text: "你是否觉得总有一股无法抗拒的力量，让你反复进入类似的困境，遇到类似伤害你的人，仿佛在重演一个悲剧？",
+                options: [
+                    { value: 3, text: "完全认同，这像是诅咒", label: "强烈符合" },
+                    { value: 2, text: "经常发现这种重复模式", label: "基本符合" },
+                    { value: 1, text: "偶尔会有类似经历", label: "偶尔符合" },
+                    { value: 0, text: "从未感觉被命运控制", label: "不符合" }
+                ]
+            },
+            {
+                id: 8,
+                section: "B. 输家脚本指标",
+                category: "loser",
+                text: "你是否每隔几年就会经历一次重大的、似乎无法避免的生活断裂或考验？",
+                options: [
+                    { value: 3, text: "是的，周期性的灾难", label: "强烈符合" },
+                    { value: 2, text: "经常遇到重大挫折", label: "基本符合" },
+                    { value: 1, text: "偶尔会有不顺", label: "偶尔符合" },
+                    { value: 0, text: "生活相对平稳", label: "不符合" }
+                ]
+            },
+            // Part C: No Think (Questions 9-11)
+            {
+                id: 9,
+                section: "C. 无思剧本 (No Think)",
+                category: "no_think",
+                text: "在你的生活里，你是否是一个完全自己做各种大小决定的人？还是习惯于让别人替你决定，或者随波逐流？",
+                options: [
+                    { value: 3, text: "我总是让别人决定", label: "强烈符合" },
+                    { value: 2, text: "经常依赖他人意见", label: "基本符合" },
+                    { value: 1, text: "小事随意，大事犹豫", label: "偶尔符合" },
+                    { value: 0, text: "我完全自主决定", label: "不符合" }
+                ]
+            },
+            {
+                id: 10,
+                section: "C. 无思剧本 (No Think)",
+                category: "no_think",
+                text: "你是否一直很努力做事，但感觉自己的付出与收获远不成正比，却又不去深究原因或改变策略？",
+                options: [
+                    { value: 3, text: "是的，麻木地重复努力", label: "强烈符合" },
+                    { value: 2, text: "经常感到这种失衡", label: "基本符合" },
+                    { value: 1, text: "偶尔会有这种感觉", label: "偶尔符合" },
+                    { value: 0, text: "我会及时调整策略", label: "不符合" }
+                ]
+            },
+            {
+                id: 11,
+                section: "C. 无思剧本 (No Think)",
+                category: "no_think",
+                text: "遇到挑战时，你是否倾向于选择那个最安全、最不需要动脑筋、基本不会出错的选项，以避免任何需要思考和负责的麻烦？",
+                options: [
+                    { value: 3, text: "总是选择最简单的方式", label: "强烈符合" },
+                    { value: 2, text: "经常逃避思考", label: "基本符合" },
+                    { value: 1, text: "视情况而定", label: "偶尔符合" },
+                    { value: 0, text: "我喜欢复杂挑战", label: "不符合" }
+                ]
+            },
+            // Part D: No Fun (Questions 12-14)
+            {
+                id: 12,
+                section: "D. 无乐剧本 (No Fun)",
+                category: "no_fun",
+                text: "在你的生活里，是否经常能达成各种目标，但内心却感到深深的空虚和厌倦，无法享受过程的乐趣，只会机械地寻找下一个挑战？",
+                options: [
+                    { value: 3, text: "完全如此，只有目标没有快乐", label: "强烈符合" },
+                    { value: 2, text: "经常感到成就后的空虚", label: "基本符合" },
+                    { value: 1, text: "偶尔会有这种感觉", label: "偶尔符合" },
+                    { value: 0, text: "我享受每一个过程", label: "不符合" }
+                ]
+            },
+            {
+                id: 13,
+                section: "D. 无乐剧本 (No Fun)",
+                category: "no_fun",
+                text: "遇到挑战时，你是否只关注其是否能带来实际利益或可预测的结果，而完全不考虑它是否能带来激情、成长或纯粹的快乐？",
+                options: [
+                    { value: 3, text: "我只看功利结果", label: "强烈符合" },
+                    { value: 2, text: "经常忽视情感需求", label: "基本符合" },
+                    { value: 1, text: "偶尔会考虑快乐", label: "偶尔符合" },
+                    { value: 0, text: "快乐是我的首要标准", label: "不符合" }
+                ]
+            },
+            {
+                id: 14,
+                section: "D. 无乐剧本 (No Fun)",
+                category: "no_fun",
+                text: "你是否设想过自己会怎样死去？在看影视剧时，是否觉得"像那个人一样离开"是一种解脱？这是否反映了你对生活本身已无留恋？",
+                options: [
+                    { value: 3, text: "经常觉得死亡是解脱", label: "强烈符合" },
+                    { value: 2, text: "偶尔会有这种念头", label: "基本符合" },
+                    { value: 1, text: "很少这样想", label: "偶尔符合" },
+                    { value: 0, text: "我热爱生活", label: "不符合" }
+                ]
+            },
+            // Part E: No Love (Questions 15-17)
+            {
+                id: 15,
+                section: "E. 无爱剧本 (No Love)",
+                category: "no_love",
+                text: "你是否一遇到某种和父母类似的人（如控制欲强、冷漠），就不知如何相处，并本能地想要逃离或攻击？",
+                options: [
+                    { value: 3, text: "总是触发我的逃避机制", label: "强烈符合" },
+                    { value: 2, text: "经常无法处理这类关系", label: "基本符合" },
+                    { value: 1, text: "偶尔会感到不适", label: "偶尔符合" },
+                    { value: 0, text: "我能健康处理", label: "不符合" }
+                ]
+            },
+            {
+                id: 16,
+                section: "E. 无爱剧本 (No Love)",
+                category: "no_love",
+                text: "在你的生活里，是否有熟悉的人离开的方式，是你比较向往的？这是否暗示了你渴望一种彻底的、无需情感牵绊的分离？",
+                options: [
+                    { value: 3, text: "是的，我渴望无牵无挂", label: "强烈符合" },
+                    { value: 2, text: "经常有这种幻想", label: "基本符合" },
+                    { value: 1, text: "偶尔闪过这种念头", label: "偶尔符合" },
+                    { value: 0, text: "我珍惜所有连接", label: "不符合" }
+                ]
+            },
+            {
+                id: 17,
+                section: "E. 无爱剧本 (No Love)",
+                category: "no_love",
+                text: "你是否非常回避讨论关于死亡、脆弱性或深刻的情感话题？在关系中，你是否总是保持一定的距离，以防被伤害？",
+                options: [
+                    { value: 3, text: "我完全回避深度情感", label: "强烈符合" },
+                    { value: 2, text: "经常保持距离", label: "基本符合" },
+                    { value: 1, text: "视关系而定", label: "偶尔符合" },
+                    { value: 0, text: "我乐于深度连接", label: "不符合" }
+                ]
+            },
+            // Part F: Core Conflict (Questions 18-20)
+            {
+                id: 18,
+                section: "F. 核心冲突",
+                category: "core_conflict",
+                text: "你是否曾经因为不能做自己想做的事，而放弃正在做的"正确"之事？这代表了你被脚本控制的程度。",
+                options: [
+                    { value: 3, text: "经常被迫放弃自我", label: "强烈符合" },
+                    { value: 2, text: "多次经历这种冲突", label: "基本符合" },
+                    { value: 1, text: "偶尔会有挣扎", label: "偶尔符合" },
+                    { value: 0, text: "我始终坚持自我", label: "不符合" }
+                ]
+            },
+            {
+                id: 19,
+                section: "F. 核心冲突",
+                category: "core_conflict",
+                text: "如果让你选择离开这个世界，你希望是在自己什么年纪以怎样的方式离开？这个答案往往揭示了你对自己人生的终极评价。",
+                options: [
+                    { value: 3, text: "越早越好/孤独离世", label: "强烈符合" },
+                    { value: 2, text: "中年/意外方式", label: "基本符合" },
+                    { value: 1, text: "老年但无特别期待", label: "偶尔符合" },
+                    { value: 0, text: "自然老去/圆满离世", label: "不符合" }
+                ]
+            },
+            {
+                id: 20,
+                section: "F. 核心冲突",
+                category: "core_conflict",
+                text: "最近三年最常经历的重大挑战是哪一个？它是否与过去的某个核心创伤事件惊人地相似？",
+                options: [
+                    { value: 3, text: "完全在重复旧模式", label: "强烈符合" },
+                    { value: 2, text: "非常相似的模式", label: "基本符合" },
+                    { value: 1, "text": "有些相似之处", label: "偶尔符合" },
+                    { value: 0, text: "全新的挑战", label: "不符合" }
+                ]
+            }
+        ];
+
+        // State Management
+        let currentQuestion = 0;
+        let answers = {};
+        let scores = {
+            winner: 0,
+            loser: 0,
+            no_think: 0,
+            no_fun: 0,
+            no_love: 0
+        };
+
+        // Initialize
+        function startAssessment() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('assessment').classList.remove('hidden');
+            renderQuestion();
+            updateProgress();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const container = document.getElementById('question-container');
+
+            container.innerHTML = `
+                <div class="slide-in">
+                    <div class="mb-2 text-sm text-purple-400 font-medium tracking-wider">${q.section}</div>
+                    <h3 class="text-xl md:text-2xl font-medium mb-8 leading-relaxed">${q.text}</h3>
+                    <div class="space-y-3">
+                        ${q.options.map((opt, idx) => `
+                            <div class="option-card p-4 rounded-xl border border-gray-700 cursor-pointer flex items-center gap-4 ${answers[q.id] === opt.value ? 'selected' : ''}" 
+                                 onclick="selectOption(${q.id}, ${opt.value}, this)">
+                                <div class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center flex-shrink-0 ${answers[q.id] === opt.value ? 'border-purple-500 bg-purple-500' : ''}">
+                                    ${answers[q.id] === opt.value ? '<div class="w-2 h-2 bg-white rounded-full"></div>' : ''}
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium mb-1">${opt.text}</div>
+                                    <div class="text-xs text-gray-500">${opt.label}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            updateButtons();
+        }
+
+        function selectOption(questionId, value, element) {
+            answers[questionId] = value;
+
+            // Visual feedback
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+                card.querySelector('.w-6').classList.remove('border-purple-500', 'bg-purple-500');
+                card.querySelector('.w-6').innerHTML = '';
+            });
+
+            element.classList.add('selected');
+            element.querySelector('.w-6').classList.add('border-purple-500', 'bg-purple-500');
+            element.querySelector('.w-6').innerHTML = '<div class="w-2 h-2 bg-white rounded-full"></div>';
+
+            updateButtons();
+
+            // Auto advance after selection with delay
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 600);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+                updateProgress();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `问题 ${currentQuestion + 1}/${questions.length}`;
+
+            // Update section indicator
+            const sectionMap = {
+                0: "脚本倾向评估",
+                4: "输家脚本评估",
+                8: "非赢家：无思",
+                11: "非赢家：无乐",
+                14: "非赢家：无爱",
+                17: "核心冲突分析"
+            };
+
+            let sectionText = "脚本倾向评估";
+            for (let key in sectionMap) {
+                if (currentQuestion >= parseInt(key)) {
+                    sectionText = sectionMap[key];
+                }
+            }
+            document.getElementById('section-indicator').textContent = sectionText;
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = !answers[questions[currentQuestion].id];
+
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = '查看结果 →';
+            } else {
+                nextBtn.textContent = '下一题 →';
+            }
+        }
+
+        function calculateResults() {
+            // Reset scores
+            scores = { winner: 0, loser: 0, no_think: 0, no_fun: 0, no_love: 0 };
+
+            // Calculate scores
+            questions.forEach(q => {
+                const answer = answers[q.id] || 0;
+                if (q.category === 'winner') scores.winner += answer;
+                else if (q.category === 'loser') scores.loser += answer;
+                else if (q.category === 'no_think') scores.no_think += answer;
+                else if (q.category === 'no_fun') scores.no_fun += answer;
+                else if (q.category === 'no_love') scores.no_love += answer;
+            });
+
+            // Normalize scores (max 12 per category for winner/loser, max 9 for subtypes)
+            const winnerPct = Math.round((scores.winner / 12) * 100);
+            const loserPct = Math.round((scores.loser / 12) * 100);
+            const nonWinnerTotal = scores.no_think + scores.no_fun + scores.no_love;
+            const nonWinnerPct = Math.round((nonWinnerTotal / 27) * 100);
+
+            // Determine primary script
+            let primaryScript = '';
+            let maxScore = 0;
+
+            if (winnerPct > loserPct && winnerPct > nonWinnerPct) {
+                primaryScript = 'winner';
+                maxScore = winnerPct;
+            } else if (loserPct > winnerPct && loserPct > nonWinnerPct) {
+                primaryScript = 'loser';
+                maxScore = loserPct;
+            } else {
+                primaryScript = 'nonwinner';
+                maxScore = nonWinnerPct;
+            }
+
+            // Determine dominant non-winner subtype
+            const subtypeScores = [
+                { name: 'no_think', score: scores.no_think, label: '无思剧本', desc: '麻木被动' },
+                { name: 'no_fun', score: scores.no_fun, label: '无乐剧本', desc: '功利主义' },
+                { name: 'no_love', score: scores.no_love, label: '无爱剧本', desc: '孤立隔绝' }
+            ];
+            subtypeScores.sort((a, b) => b.score - a.score);
+            const dominantSubtype = subtypeScores[0];
+
+            showResults(primaryScript, maxScore, winnerPct, loserPct, nonWinnerPct, dominantSubtype, subtypeScores);
+        }
+
+        function showResults(primary, maxScore, winnerPct, loserPct, nonWinnerPct, dominantSubtype, allSubtypes) {
+            document.getElementById('assessment').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+
+            // Configure primary result display
+            const resultConfig = {
+                winner: {
+                    icon: '🏆',
+                    title: '赢家脚本 (Winner)',
+                    subtitle: '主导脚本 · 自主掌控者',
+                    bgClass: 'winner-gradient',
+                    textClass: 'text-green-400',
+                    traits: [
+                        '你相信自己能达成目标，并享受追求目标的过程',
+                        '你能从失败中快速恢复，并将其视为学习机会',
+                        '你敢于承担风险，并为自己的选择负责',
+                        '你拥有内在的动力源，不依赖外部认可'
+                    ],
+                    recommendations: [
+                        '继续保持你的自主性和冒险精神',
+                        '注意平衡工作与生活，避免过度追求成就',
+                        '尝试帮助身边的人建立赢家心态',
+                        '定期进行自我反思，确保目标与内心真实需求一致'
+                    ]
+                },
+                loser: {
+                    icon: '⚠️',
+                    title: '输家脚本 (Loser)',
+                    subtitle: '主导脚本 · 需要觉察与重构',
+                    bgClass: 'loser-gradient',
+                    textClass: 'text-red-400',
+                    traits: [
+                        '你可能沉浸在受害者心态中，感到无力改变现状',
+                        '你倾向于预演困难并因此放弃，确保自己"安全"失败',
+                        '你可能在强迫性重复类似的悲剧性模式',
+                        '你内心深处可能相信自己注定失败或不值得成功'
+                    ],
+                    recommendations: [
+                        '寻求专业心理咨询，探索脚本的早期形成原因',
+                        '练习觉察自动化负面思维，质疑"注定失败"的信念',
+                        '从小风险开始，逐步建立成功的体验',
+                        '阅读《人生脚本》《沟通分析疗法》等书籍',
+                        '加入支持性团体，打破孤立感'
+                    ]
+                },
+                nonwinner: {
+                    icon: '🌊',
+                    title: '非赢家脚本 (Non-Winner)',
+                    subtitle: '主导脚本 · 放弃成长的可能',
+                    bgClass: 'nonwinner-gradient',
+                    textClass: 'text-blue-400',
+                    traits: [
+                        '你没有强烈的赢的信念，也没有完全的输的信念',
+                        '你处于一种中间状态，放弃了主动创造人生的可能',
+                        '你可能通过麻木、功利或孤立来保护自己',
+                        '你的生活缺乏激情、深度连接和自主性'
+                    ],
+                    recommendations: [
+                        '识别你的具体亚型（无思/无乐/无爱），针对性突破',
+                        '重新连接身体的感受，打破麻木状态',
+                        '允许自己玩耍和享受，而不总是追求功利目标',
+                        '尝试建立一段深度的、脆弱的真实关系',
+                        '每天做一个完全自主的小决定，重建掌控感'
+                    ]
+                }
+            };
+
+            const config = resultConfig[primary];
+
+            // Update primary result
+            document.getElementById('result-icon').textContent = config.icon;
+            document.getElementById('result-title').textContent = config.title;
+            document.getElementById('result-subtitle').textContent = config.subtitle;
+            document.getElementById('result-title').className = `text-2xl font-bold mb-2 ${config.textClass}`;
+
+            const resultBg = document.getElementById('result-bg');
+            resultBg.className = `absolute inset-0 opacity-20 ${config.bgClass}`;
+
+            // Update trait analysis
+            const traitContainer = document.getElementById('trait-analysis');
+            traitContainer.innerHTML = config.traits.map(trait => `
+                <div class="flex items-start gap-2">
+                    <span class="text-purple-500 mt-1">•</span>
+                    <span>${trait}</span>
+                </div>
+            `).join('');
+
+            // Update subtype analysis
+            const subtypeContainer = document.getElementById('subtype-analysis');
+            if (primary === 'nonwinner') {
+                subtypeContainer.innerHTML = `
+                    <div class="mb-4 p-3 rounded-lg bg-blue-500/10 border border-blue-500/30">
+                        <div class="font-bold text-blue-400 mb-1">主导亚型：${dominantSubtype.label}</div>
+                        <div class="text-xs text-gray-400">${dominantSubtype.desc} · 得分: ${dominantSubtype.score}/9</div>
+                    </div>
+                    <div class="space-y-2">
+                        ${allSubtypes.map(st => `
+                            <div class="flex justify-between items-center text-sm">
+                                <span>${st.label}</span>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 rounded-full" style="width: ${(st.score/9)*100}%"></div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">${st.score}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                subtypeContainer.innerHTML = `
+                    <div class="text-gray-400 text-sm">
+                        <p class="mb-3">虽然你的主导脚本是${primary === 'winner' ? '赢家' : '输家'}，但非赢家脚本的某些特征可能作为辅助脚本存在：</p>
+                        ${allSubtypes.map(st => `
+                            <div class="flex justify-between items-center py-2 border-b border-gray-700/50">
+                                <span>${st.label}</span>
+                                <span class="${st.score > 4 ? 'text-yellow-400' : 'text-gray-500'}">${st.score > 4 ? '显著' : '轻微'}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            // Update scores
+            document.getElementById('winner-score').textContent = winnerPct + '%';
+            document.getElementById('loser-score').textContent = loserPct + '%';
+            document.getElementById('nonwinner-score').textContent = nonWinnerPct + '%';
+
+            setTimeout(() => {
+                document.getElementById('winner-bar').style.width = winnerPct + '%';
+                document.getElementById('loser-bar').style.width = loserPct + '%';
+                document.getElementById('nonwinner-bar').style.width = nonWinnerPct + '%';
+            }, 300);
+
+            // Update recommendations
+            const recContainer = document.getElementById('recommendations');
+            recContainer.innerHTML = config.recommendations.map(rec => `
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-white/5">
+                    <span class="text-purple-400 font-bold">→</span>
+                    <span>${rec}</span>
+                </div>
+            `).join('');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartAssessment() {
+            currentQuestion = 0;
+            answers = {};
+            scores = { winner: 0, loser: 0, no_think: 0, no_fun: 0, no_love: 0 };
+
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('intro').classList.remove('hidden');
+
+            // Reset bars
+            document.getElementById('winner-bar').style.width = '0%';
+            document.getElementById('loser-bar').style.width = '0%';
+            document.getElementById('nonwinner-bar').style.width = '0%';
+        }
+    </script>
+</body>
+</html>
